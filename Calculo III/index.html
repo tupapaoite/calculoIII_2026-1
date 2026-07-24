@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Series de Fourier - Cálculo III</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Fuente Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- MathJax para formatear fórmulas matemáticas complejas -->
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head>
+<body>
+
+    <!-- Botones de Navegación Lateral -->
+    <button class="nav-btn prev-btn" id="prevBtn" onclick="changeSlide(-1)" aria-label="Anterior">&#10094;</button>
+    <button class="nav-btn next-btn" id="nextBtn" onclick="changeSlide(1)" aria-label="Siguiente">&#10095;</button>
+
+    <!-- Indicador de Diapositiva -->
+
+    <div class="binary-menu" id="binaryMenu"></div>
+
+    <!-- Contenedor de Diapositivas -->
+    <div class="slides-container">
+
+        <!-- DIAPOSITIVA 1: PORTADA -->
+        <section class="slide active">
+            <div class="slide-card">
+                <header class="header-section">
+                    <div class="logo-box">
+                        <img src="logo.png" alt="Logo Universidad Señor de Sipán" class="logo-img" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';">
+                        <div id="logo-fallback" class="logo-placeholder">
+                            <span>[ LOGO USS ]</span>
+                        </div>
+                    </div>
+                    <div class="institution-info">
+                        <h2>Escuela de Ingeniería, Arquitectura y Urbanismo</h2>
+                        <h3>Escuela Profesional de Ingeniería en Sistemas e Informática</h3>
+                    </div>
+                </header>
+
+                <main class="main-title-section">
+                    <span class="course-badge">Cálculo III</span>
+                    <h1>SERIES DE FOURIER</h1>
+                </main>
+
+                <div class="details-grid">
+                    <div class="detail-card">
+                        <h4>Integrantes:</h4>
+                        <ul>
+                            <li>Salazar Vasquez Mark Antony</li>
+                            <li>Lara Tineo Hilder Yosman</li>
+                        </ul>
+                    </div>
+                    <div class="detail-card">
+                        <h4>Docente:</h4>
+                        <p>Delgado Namuche Katty Adelaida</p>
+                    </div>
+                </div>
+
+                <footer class="footer-section">
+                    <p>Pimentel – Perú</p>
+                    <p class="semester">2026 - I</p>
+                </footer>
+            </div>
+        </section>
+
+       <!-- DIAPOSITIVA 2: INTRODUCCIÓN - ¿QUÉ ES SERIES DE FOURIER? -->
+        <section class="slide">
+            <div class="slide-card">
+                
+                <!-- Encabezado de la Diapositiva -->
+                <header class="problem-header">
+                    <span class="category-badge">Fundamentos Teóricos</span>
+                    <h1 class="big-title">¿QUÉ ES UNA SERIE DE FOURIER?</h1>
+                    <p class="subtitle">Representación de señales periódicas mediante funciones armónicas</p>
+                </header>
+
+                <div class="content-body">
+                    <!-- Concepto Principal -->
+                    <p class="description-text">
+                        Una <strong>Serie de Fourier</strong> es una herramienta matemática propuesta por Joseph Fourier en 1807 que permite <strong>descomponer cualquier señal o función periódica compleja</strong> en una suma infinita (o aproximación finita) de funciones sinusoidales simples (senos y cosenos).
+                    </p>
+
+                    <!-- Grilla de 3 Pilares Fundamentales -->
+                    <div class="grid-3-cols" style="margin-bottom: 1.2rem;">
+                        
+                        <div class="step-card">
+                            <h3>1. Dominio Temporal a Frecuencia</h3>
+                            <p>Permite analizar de qué <strong>frecuencias (armónicos)</strong> está compuesta una señal que varía con el tiempo.</p>
+                        </div>
+
+                        <div class="step-card">
+                            <h3>2. Bloques de Construcción</h3>
+                            <p>Utiliza las funciones \( \sin \) y \( \cos \) como "piezas de LEGO" matemáticas debido a su propiedad de <strong>ortogonalidad</strong>.</p>
+                        </div>
+
+                        <div class="step-card">
+                            <h3>3. Uso en Ingeniería</h3>
+                            <p>Fundamental para el <strong>filtrado de ruido</strong>, compresión de audio/video y análisis de paquetes en telecomunicaciones.</p>
+                        </div>
+
+                    </div>
+
+                    <!-- Forma General de la Serie -->
+                    <div class="formula-box main-problem-box">
+                        <span class="box-tag">Estructura Trigonométrica General</span>
+                        \[ f(t) = \frac{a_0}{2} + \sum_{n=1}^{\infty} \left[ a_n \cos(n\omega_0 t) + b_n \sin(n\omega_0 t) \right] \]
+                        <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 0.5rem;">
+                            Donde \( \frac{a_0}{2} \) es el valor promedio (DC), y \( a_n, b_n \) son las amplitudes de los armónicos a la frecuencia fundamental \( \omega_0 \).
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 3: PLANTEAMIENTO DEL PROBLEMA APLICATIVO (#0010) -->
+        <section class="slide">
+            <div class="slide-card problem-card">
+                
+                <header class="problem-header">
+                    <span class="category-badge">Caso de Estudio Real</span>
+                    <h1 class="big-title">PROBLEMA APLICATIVO</h1>
+                    <p class="subtitle">Procesamiento Digital de Señales en Enrutadores de Red</p>
+                </header>
+
+                <div class="content-body problem-body">
+                    <!-- Contexto -->
+                    <p class="description-text">
+                        Un enrutador de red recibe un paquete de datos cíclico continuo. Para optimizar el ancho de banda, el firmware necesita diseñar un filtro digital. La señal de entrada \( f(t) \) tiene un periodo \( T = 2\pi \) en un dominio causal \( t \in [0, 2\pi) \) dividida en dos fases operativas:
+                    </p>
+
+                    <!-- Tarjetas de Fases -->
+                    <div class="phases-grid">
+                        <div class="phase-card">
+                            <div class="phase-header">
+                                <span class="phase-num">Fase 1: Sincronización</span>
+                                <span class="time-range">\( 0 \le t < \pi \)</span>
+                            </div>
+                            <h3>Término Trigonométrico</h3>
+                            <p>Onda portadora de baja frecuencia para sincronizar el reloj del servidor.</p>
+                            <div class="phase-math">\( f(t) = \sin(t) \)</div>
+                        </div>
+
+                        <div class="phase-card">
+                            <div class="phase-header">
+                                <span class="phase-num">Fase 2: Carga de Datos</span>
+                                <span class="time-range">\( \pi \le t < 2\pi \)</span>
+                            </div>
+                            <h3>Término Algebraico</h3>
+                            <p>Crecimiento lineal del volumen de la carga útil de paquetes.</p>
+                            <div class="phase-math">\( f(t) = t - \pi \)</div>
+                        </div>
+                    </div>
+
+                    <!-- Función Mixta Consolidada -->
+                    <div class="formula-box main-problem-box">
+                        <span class="box-tag">Función Mixta a Analizar</span>
+                        \[ f(t) = \begin{cases} \sin(t), & 0 \le t < \pi \\ t - \pi, & \pi \le t < 2\pi \end{cases} \]
+                    </div>
+
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 4: SIMULADOR CONCEPTUAL PARA PÚBLICO GENERAL (#0011) -->
+        <section class="slide">
+            <div class="slide-card">
+                
+                <header class="problem-header">
+                    <span class="category-badge">Simulador Visual</span>
+                    <h1 class="big-title">¿QUÉ SUCEDE EN LA VIDA REAL?</h1>
+                    <p class="subtitle">Traducción de la fórmula matemática a un proceso físico en la red</p>
+                </header>
+
+                <div class="content-body">
+                    <div class="sim-concept-wrapper">
+                        
+                        <!-- Panel Izquierdo: La Gráfica Matemática -->
+                        <div class="sim-panel">
+                            <h3 class="panel-title">1. Comportamiento de la Señal</h3>
+                            <div class="canvas-wrapper">
+                                <canvas id="conceptCanvas" width="400" height="220"></canvas>
+                            </div>
+                            <div class="status-box" id="mathStatus">
+                                Presiona Iniciar para ver el comportamiento...
+                            </div>
+                        </div>
+
+                        <!-- Panel Derecho: La Acción Física -->
+                        <div class="sim-panel">
+                            <h3 class="panel-title">2. Proceso en el Enrutador</h3>
+                            <div class="hardware-sim">
+                                <div class="device router-device">
+                                    <div class="device-icon">🌐</div>
+                                    <span>Enrutador</span>
+                                </div>
+                                
+                                <div class="cable-connection">
+                                    <!-- Animación de flujo de red -->
+                                    <div class="network-flow" id="networkFlow"></div>
+                                </div>
+                                
+                                <div class="device server-device">
+                                    <div class="device-icon">🖥️</div>
+                                    <span>Servidor</span>
+                                </div>
+                            </div>
+                            <div class="status-box" id="physicalStatus">
+                                Sistema en espera...
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Controles del Simulador -->
+                    <div class="sim-actions" style="text-align: center; margin-top: 1.5rem;">
+                        <button id="btnPlayConcept" class="binary-btn active">▶ Iniciar Transmisión</button>
+                        <button id="btnResetConcept" class="binary-btn">⟳ Reiniciar</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 5: CÁLCULO DE A0 (DISEÑO LIMPIO Y SIN BARRA) -->
+        <section class="slide">
+            <div class="slide-card problem-card" style="overflow-y: hidden;">
+                
+                <header class="problem-header" style="margin-bottom: 0.6rem;">
+                    <span class="category-badge">Desarrollo Matemático</span>
+                    <h1 class="big-title" style="font-size: 1.4rem; margin: 2px 0;">CÁLCULO DEL NIVEL PROMEDIO</h1>
+                    <p class="subtitle" style="margin: 0; font-size: 0.8rem;">Haz clic en las tarjetas para voltearlas y revelar la resolución</p>
+                </header>
+
+                <div class="content-body" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    
+                    <!-- Fórmula Base -->
+                    <div style="background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 6px; text-align: center;">
+                        <span style="font-size: 0.65rem; color: #60a5fa; text-transform: uppercase; font-weight: bold; display: block;">Fórmula Base</span>
+                        <div style="font-size: 0.95rem;">
+                            \[ a_0 = \frac{1}{\pi} \int_{0}^{2\pi} f(t) \, dt \]
+                        </div>
+                    </div>
+
+                    <!-- Cuadrícula de los dos tramos -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        
+                        <!-- Tramo 1 -->
+                        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <h3 style="margin: 0 0 2px 0; font-size: 0.9rem;">1. Tramo Trigonométrico</h3>
+                                    <span style="color: #60a5fa; font-size: 0.75rem; display: block; margin-bottom: 4px;">\( 0 \le t < \pi \)</span>
+                                    <div style="margin: 2px 0; font-size: 0.95rem;">
+                                        \[ \int_{0}^{\pi} \sin(t) \, dt \]
+                                    </div>
+                                    <span class="click-hint">🔄 Haz clic para voltear</span>
+                                </div>
+                                <div class="flip-card-back">
+                                    <h3 style="margin: 0 0 2px 0; font-size: 0.9rem;">1. Tramo Trigonométrico</h3>
+                                    <span style="color: #38bdf8; font-size: 0.75rem; display: block; margin-bottom: 4px;">Resolución</span>
+                                    <div style="margin: 2px 0; font-size: 0.95rem;">
+                                        \[ = [-\cos(t)]_{0}^{\pi} = 2 \]
+                                    </div>
+                                    <span class="click-hint">🔄 Clic para regresar</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tramo 2 -->
+                        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-front">
+                                    <h3 style="margin: 0 0 2px 0; font-size: 0.9rem;">2. Tramo Algebraico</h3>
+                                    <span style="color: #60a5fa; font-size: 0.75rem; display: block; margin-bottom: 4px;">\( \pi \le t < 2\pi \)</span>
+                                    <div style="margin: 2px 0; font-size: 0.95rem;">
+                                        \[ \int_{\pi}^{2\pi} (t - \pi) \, dt \]
+                                    </div>
+                                    <span class="click-hint">🔄 Haz clic para voltear</span>
+                                </div>
+                                <div class="flip-card-back">
+                                    <h3 style="margin: 0 0 2px 0; font-size: 0.9rem;">2. Tramo Algebraico</h3>
+                                    <span style="color: #38bdf8; font-size: 0.75rem; display: block; margin-bottom: 4px;">Resolución</span>
+                                    <div style="margin: 2px 0; font-size: 0.85rem;">
+                                        \[ = \left[ \frac{(t-\pi)^2}{2} \right]_{\pi}^{2\pi} = \frac{\pi^2}{2} \]
+                                    </div>
+                                    <span class="click-hint">🔄 Clic para regresar</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Texto fuera del rectángulo con salto de línea -->
+                    <div style="text-align: center; margin-top: 4px;">
+                        <span style="font-size: 0.9rem; color: #38bdf8; text-transform: uppercase; font-weight: bold; letter-spacing: 0.5px;">Resultado de \( a_0 \)</span>
+                    </div>
+
+                    <!-- Rectángulo inferior solo para la tarjeta interactiva de la fórmula -->
+                    <div class="flip-card-horizontal" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front" style="padding: 6px;">
+                                <p style="margin: 0; color: #94a3b8; font-size: 0.8rem; font-style: italic;">Haz clic para revelar la fórmula final</p>
+                            </div>
+                            <div class="flip-card-back" style="padding: 6px;">
+                                <div style="font-size: 0.95rem;">
+                                    \[ a_0 = \frac{1}{\pi} \left( 2 + \frac{\pi^2}{2} \right) = \frac{2}{\pi} + \frac{\pi}{2} \]
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- DIAPOSITIVA 6: CÁLCULO DE AN (PASO A PASO EXHAUSTIVO Y DETALLADO - VERSIÓN ANCHA) -->
+        <section class="slide">
+            <!-- Se amplió el ancho de la tarjeta al 98% para aprovechar todo el espacio horizontal -->
+            <div class="slide-card problem-card" style="width: 98%; max-width: 1400px; overflow-y: auto; max-height: 92vh; padding: 1.5rem;">
+                
+                <header class="problem-header" style="margin-bottom: 0.8rem;">
+                    <span class="category-badge">Desarrollo Matemático Exhaustivo</span>
+                    <h1 class="big-title" style="font-size: 1.3rem; margin: 2px 0;">CÁLCULO PASO A PASO DEL COEFICIENTE \( a_n \)</h1>
+                    <p class="subtitle" style="margin: 0; font-size: 0.8rem;">Resolución detallada mostrando simplificaciones, reemplazo de límites y eliminación de términos</p>
+                </header>
+
+                <div class="content-body" style="display: flex; flex-direction: column; gap: 1rem;">
+                    
+                    <!-- Fórmula General de an -->
+                    <div style="background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 8px; text-align: center;">
+                        <span style="font-size: 0.7rem; color: #60a5fa; text-transform: uppercase; font-weight: bold; display: block;">Fórmula General</span>
+                        <div style="font-size: 0.95rem; margin-top: 4px;">
+                            \[ a_n = \frac{1}{\pi} \left[ \int_{0}^{\pi} \sin(t) \cos(nt) \, dt + \int_{\pi}^{2\pi} (t - \pi) \cos(nt) \, dt \right] \]
+                        </div>
+                    </div>
+
+                    <!-- Contenedor Principal Más Ancho: Dos columnas (Izq: Primera Integral | Der: Segunda Integral) -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;">
+                        
+                        <!-- Columna Izquierda: Primera Integral -->
+                        <div style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 12px;">
+                            <h3 style="margin: 0 0 8px 0; font-size: 0.9rem; color: #38bdf8; border-bottom: 1px solid rgba(56, 189, 248, 0.3); padding-bottom: 4px;">
+                                1. Primera Integral: \( \int_{0}^{\pi} \sin(t) \cos(nt) \, dt \)
+                            </h3>
+                            <div style="font-size: 0.8rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 8px;">
+                                <div><strong>Paso 1 (Identidad a Suma):</strong> Convertimos la multiplicación a suma.
+                                    <div style="text-align: center; margin: 4px 0;">\[ \sin(t)\cos(nt) = \frac{1}{2}[\sin((1+n)t) + \sin((1-n)t)] \]</div>
+                                </div>
+                                <div><strong>Paso 2 (Extracción e Integración):</strong> El \(1/2\) sale y multiplica al \(1/\pi\), quedando \(1/2\pi\). Integramos cada seno:
+                                    <div style="text-align: center; margin: 4px 0;">\[ \frac{1}{2\pi} \left[ -\frac{\cos((1+n)t)}{1+n} - \frac{\cos((1-n)t)}{1-n} \right]_{0}^{\pi} \]</div>
+                                </div>
+                                <div><strong>Paso 3 (Reemplazo de Límites):</strong> Evaluamos en \(\pi\) y restamos la evaluación en \(0\):
+                                    <div style="text-align: center; margin: 4px 0;">\[ \frac{1}{2\pi} \left[ \left( -\frac{\cos((1+n)\pi)}{1+n} - \frac{\cos((1-n)\pi)}{1-n} \right) - \left( -\frac{\cos(0)}{1+n} - \frac{\cos(0)}{1-n} \right) \right] \]</div>
+                                </div>
+                                <div><strong>Paso 4 (Simplificación de Bloques):</strong> Sabiendo que \(\cos(0)=1\) y \(\cos((1\pm n)\pi) = (-1)^{1+n}\). Resolvemos las fracciones (\( \frac{1}{1+n} + \frac{1}{1-n} = \frac{2}{1-n^2} \)):
+                                    <div style="text-align: center; margin: 4px 0;">\[ \frac{1}{2\pi} \left[ -(-1)^{1+n} \left(\frac{2}{1-n^2}\right) + 1 \left(\frac{2}{1-n^2}\right) \right] \]</div>
+                                </div>
+                                <div><strong>Paso 5 (Resultado Tramo 1):</strong> Factorizamos y el \(2\) del numerador se simplifica con el \(2\) del \(1/2\pi\) exterior:
+                                    <div style="text-align: center; margin: 4px 0; color: #fbbf24; font-weight: bold;">\[ = \frac{1 - (-1)^{1+n}}{\pi(1 - n^2)} \]</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Columna Derecha: Segunda Integral -->
+                        <div style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 12px;">
+                            <h3 style="margin: 0 0 8px 0; font-size: 0.9rem; color: #38bdf8; border-bottom: 1px solid rgba(56, 189, 248, 0.3); padding-bottom: 4px;">
+                                2. Segunda Integral: \( \frac{1}{\pi} \int_{\pi}^{2\pi} (t - \pi) \cos(nt) \, dt \)
+                            </h3>
+                            <div style="font-size: 0.8rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 10px;">
+                                <div><strong>Paso 1 (Método Tabular):</strong> 
+                                    <br>Derivamos: \(t-\pi \rightarrow 1 \rightarrow 0\) 
+                                    <br>Integramos: \(\cos(nt) \rightarrow \frac{\sin(nt)}{n} \rightarrow -\frac{\cos(nt)}{n^2}\)
+                                    <div style="text-align: center; margin: 4px 0;">\[ \frac{1}{\pi} \left[ (t-\pi)\frac{\sin(nt)}{n} + \frac{\cos(nt)}{n^2} \right]_{\pi}^{2\pi} \]</div>
+                                </div>
+                                <div><strong>Paso 2 (Reemplazo de Límites Paso a Paso):</strong>
+                                    <br><span style="color: #94a3b8;">Límite Superior (\(2\pi\)):</span> \((2\pi-\pi)\frac{\sin(2n\pi)}{n} + \frac{\cos(2n\pi)}{n^2}\)
+                                    <br><em>* Nota: \(\sin(2n\pi) = 0\) (todo el término se hace cero), y \(\cos(2n\pi) = 1\). Queda \( \frac{1}{n^2} \).</em>
+                                    
+                                    <div style="margin-top: 6px;">
+                                    <span style="color: #94a3b8;">Límite Inferior (\(\pi\)):</span> \((\pi-\pi)\frac{\sin(n\pi)}{n} + \frac{\cos(n\pi)}{n^2}\)
+                                    <br><em>* Nota: \((\pi-\pi) = 0\) (todo el término se anula). Queda \( \frac{(-1)^n}{n^2} \).</em>
+                                    </div>
+                                </div>
+                                <div><strong>Paso 3 (Reducción Restando Límites):</strong> Restamos (Superior - Inferior):
+                                    <div style="text-align: center; margin: 4px 0;">\[ \frac{1}{\pi} \left[ \left( 0 + \frac{1}{n^2} \right) - \left( 0 + \frac{(-1)^n}{n^2} \right) \right] \]</div>
+                                </div>
+                                <div><strong>Paso 4 (Resultado Tramo 2):</strong> Multiplicando por el factor exterior:
+                                    <div style="text-align: center; margin: 4px 0; color: #fbbf24; font-weight: bold;">\[ = \frac{1 - (-1)^n}{\pi n^2} \]</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Texto de Unión -->
+                    <div style="text-align: center; margin-top: 4px;">
+                        <span style="font-size: 0.9rem; color: #38bdf8; text-transform: uppercase; font-weight: bold; letter-spacing: 0.5px;">Unión de las dos integrales (Resultado Final de \( a_n \))</span>
+                    </div>
+
+                    <!-- Rectángulo inferior final -->
+                    <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(56, 189, 248, 0.6); border-radius: 6px; padding: 12px; text-align: center;">
+                        <div style="font-size: 1.1rem;">
+                            \[ a_n = \frac{1 - (-1)^{1+n}}{\pi(1 - n^2)} + \frac{1 - (-1)^n}{\pi n^2} \]
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+        
+        <!-- DIAPOSITIVA 7: CÁLCULO DE BN (PASO A PASO EXHAUSTIVO - VERSIÓN ANCHA) -->
+        <section class="slide">
+            <div class="slide-card problem-card" style="width: 98%; max-width: 1400px; overflow-y: auto; max-height: 94vh; padding: 1.5rem;">
+                
+                <header class="problem-header" style="margin-bottom: 0.8rem;">
+                    <span class="category-badge">Desarrollo Matemático Exhaustivo</span>
+                    <h1 class="big-title" style="font-size: 1.3rem; margin: 2px 0;">CÁLCULO PASO A PASO DEL COEFICIENTE \( b_n \)</h1>
+                    <p class="subtitle" style="margin: 0; font-size: 0.8rem;">Resolución detallada: anulación de términos trigonométricos y método tabular</p>
+                </header>
+
+                <div class="content-body" style="display: flex; flex-direction: column; gap: 1rem;">
+                    
+                    <!-- Fórmula General de bn -->
+                    <div style="background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 8px; text-align: center;">
+                        <span style="font-size: 0.7rem; color: #60a5fa; text-transform: uppercase; font-weight: bold; display: block;">Fórmula General</span>
+                        <div style="font-size: 0.95rem; margin-top: 4px;">
+                            \[ b_n = \frac{1}{\pi} \left[ \int_{0}^{\pi} \sin(t) \sin(nt) \, dt + \int_{\pi}^{2\pi} (t - \pi) \sin(nt) \, dt \right] \]
+                        </div>
+                    </div>
+
+                    <!-- Contenedor Principal Más Ancho: Dos columnas -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem;">
+                        
+                        <!-- Columna Izquierda: Primera Integral -->
+                        <div style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 12px;">
+                            <h3 style="margin: 0 0 8px 0; font-size: 0.9rem; color: #38bdf8; border-bottom: 1px solid rgba(56, 189, 248, 0.3); padding-bottom: 4px;">
+                                1. Primera Integral: \( \int_{0}^{\pi} \sin(t) \sin(nt) \, dt \)
+                            </h3>
+                            <div style="font-size: 0.8rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 10px;">
+                                <div><strong>Paso 1 (Identidad a Resta):</strong> Convertimos la multiplicación a resta de cosenos.
+                                    <div style="text-align: center; margin: 4px 0;">\[ \sin(t)\sin(nt) = \frac{1}{2}[\cos((1-n)t) - \cos((1+n)t)] \]</div>
+                                </div>
+                                <div><strong>Paso 2 (Integración):</strong> El \(1/2\) sale. La integral del coseno es el seno.
+                                    <div style="text-align: center; margin: 4px 0;">\[ \frac{1}{2} \left[ \frac{\sin((1-n)t)}{1-n} - \frac{\sin((1+n)t)}{1+n} \right]_{0}^{\pi} \]</div>
+                                </div>
+                                <div><strong>Paso 3 (Reemplazo de Límites):</strong> Evaluamos en \(\pi\) y en \(0\):
+                                    <ul style="margin: 4px 0; padding-left: 15px; font-size: 0.75rem;">
+                                        <li><strong>En \(\pi\):</strong> \(\sin((1\pm n)\pi) = 0\) (el seno de múltiplos de \(\pi\) es cero).</li>
+                                        <li><strong>En \(0\):</strong> \(\sin(0) = 0\).</li>
+                                    </ul>
+                                </div>
+                                <div><strong>Paso 4 (Resultado Tramo 1):</strong> Al ser todos los términos igual a cero, la primera integral se anula por completo.
+                                    <div style="text-align: center; margin: 4px 0; color: #fbbf24; font-weight: bold; font-size: 0.95rem;">\[ = 0 \]</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Columna Derecha: Segunda Integral Tabular -->
+                        <div style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 12px;">
+                            <h3 style="margin: 0 0 8px 0; font-size: 0.9rem; color: #38bdf8; border-bottom: 1px solid rgba(56, 189, 248, 0.3); padding-bottom: 4px;">
+                                2. Segunda Integral: \( \int_{\pi}^{2\pi} (t - \pi) \sin(nt) \, dt \)
+                            </h3>
+                            <div style="font-size: 0.8rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 10px;">
+                                <div><strong>Paso 1 (Método Tabular):</strong> 
+                                    <br>Derivamos: \(t-\pi \rightarrow 1 \rightarrow 0\) 
+                                    <br>Integramos: \(\sin(nt) \rightarrow -\frac{\cos(nt)}{n} \rightarrow -\frac{\sin(nt)}{n^2}\)
+                                    <div style="text-align: center; margin: 4px 0;">\[ \left[ -\frac{(t-\pi)\cos(nt)}{n} + \frac{\sin(nt)}{n^2} \right]_{\pi}^{2\pi} \]</div>
+                                </div>
+                                <div><strong>Paso 2 (Reemplazo de Límites):</strong>
+                                    <br><span style="color: #94a3b8;">Límite Superior (\(2\pi\)):</span> \( -\frac{(2\pi-\pi)\cos(2n\pi)}{n} + \frac{\sin(2n\pi)}{n^2} \)
+                                    <br><em style="font-size: 0.75rem;">* Como \(\sin(2n\pi) = 0\) y \(\cos(2n\pi) = 1\), queda: \(\mathbf{-\frac{\pi}{n}}\)</em>
+                                    
+                                    <div style="margin-top: 8px;">
+                                    <span style="color: #94a3b8;">Límite Inferior (\(\pi\)):</span> \( -\frac{(\pi-\pi)\cos(n\pi)}{n} + \frac{\sin(n\pi)}{n^2} \)
+                                    <br><em style="font-size: 0.75rem;">* Como \((\pi-\pi) = 0\) y \(\sin(n\pi) = 0\), todo queda en \(\mathbf{0}\).</em>
+                                    </div>
+                                </div>
+                                <div><strong>Paso 3 (Resultado Tramo 2):</strong> Restamos (Superior - Inferior):
+                                    <div style="text-align: center; margin: 4px 0; color: #fbbf24; font-weight: bold; font-size: 0.95rem;">\[ = -\frac{\pi}{n} - 0 = -\frac{\pi}{n} \]</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Texto de Unión -->
+                    <div style="text-align: center; margin-top: 4px;">
+                        <span style="font-size: 0.9rem; color: #38bdf8; text-transform: uppercase; font-weight: bold; letter-spacing: 0.5px;">Unión de las dos integrales (Resultado Final de \( b_n \))</span>
+                    </div>
+
+                    <!-- Rectángulo inferior final -->
+                    <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(56, 189, 248, 0.6); border-radius: 6px; padding: 10px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;">
+                        <div style="font-size: 1rem; color: #cbd5e1;">
+                            Reemplazando en la fórmula general (multiplicando por el factor exterior \(1/\pi\)):
+                        </div>
+                        <div style="font-size: 1.2rem;">
+                            \[ b_n = \frac{1}{\pi} \left[ 0 + \left(-\frac{\pi}{n}\right) \right] = -\frac{\pi}{\pi n} \quad \longrightarrow \quad \mathbf{b_n = -\frac{1}{n}} \]
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 8: CONCLUSIÓN FINAL (SERIE DE FOURIER COMPLETA) -->
+        <section class="slide">
+            <div class="slide-card problem-card" style="width: 98%; max-width: 1400px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: center;">
+                
+                <header class="problem-header" style="margin-bottom: 1.2rem; text-align: center;">
+                    <span class="category-badge" style="background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.4);">Conclusión y Resultado Final</span>
+                    <h1 class="big-title" style="font-size: 1.5rem; margin: 6px 0; color: #f8fafc;">CONSTRUCCIÓN DE LA SERIE DE FOURIER</h1>
+                    <p class="subtitle" style="margin: 0; font-size: 0.9rem;">Sustitución de los coeficientes \( a_0 \), \( a_n \) y \( b_n \) en la serie infinita</p>
+                </header>
+
+                <div class="content-body" style="display: flex; flex-direction: column; gap: 1.2rem;">
+                    
+                    <!-- 1. Resumen de Coeficientes -->
+                    <div>
+                        <h3 style="margin: 0 0 8px 0; font-size: 0.9rem; color: #38bdf8; text-transform: uppercase; letter-spacing: 1px; text-align: center;">1. Resumen de Coeficientes Obtenidos</h3>
+                        <div style="display: grid; grid-template-columns: 1.2fr 1.5fr 1fr; gap: 1rem;">
+                            
+                            <!-- a0 -->
+                            <div style="background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 10px; text-align: center; display: flex; flex-direction: column; justify-content: center;">
+                                <span style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 4px;">Coeficiente \( a_0 \)</span>
+                                <div style="font-size: 0.95rem; color: #e2e8f0;">
+                                    \[ a_0 = \frac{2}{\pi} + \frac{\pi}{2} \]
+                                </div>
+                            </div>
+
+                            <!-- an -->
+                            <div style="background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 10px; text-align: center; display: flex; flex-direction: column; justify-content: center;">
+                                <span style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 4px;">Coeficiente \( a_n \)</span>
+                                <div style="font-size: 0.9rem; color: #e2e8f0;">
+                                    \[ \frac{(-1)^{1+n} - 1}{\pi(1 - n^2)} + \frac{1 - (-1)^n}{\pi n^2} \]
+                                </div>
+                            </div>
+
+                            <!-- bn -->
+                            <div style="background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 10px; text-align: center; display: flex; flex-direction: column; justify-content: center;">
+                                <span style="font-size: 0.75rem; color: #94a3b8; margin-bottom: 4px;">Coeficiente \( b_n \)</span>
+                                <div style="font-size: 0.95rem; color: #e2e8f0;">
+                                    \[ -\frac{1}{n} \]
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- 2. Fórmula General -->
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
+                        <span style="font-size: 0.8rem; color: #94a3b8;">Estructura de la Serie de Fourier:</span>
+                        <div style="font-size: 0.9rem; color: #60a5fa; background: rgba(15, 23, 42, 0.4); padding: 6px 16px; border-radius: 6px;">
+                            \[ f(t) = \frac{a_0}{2} + \sum_{n=1}^{\infty} \left( a_n \cos(nt) + b_n \sin(nt) \right) \]
+                        </div>
+                    </div>
+
+                    <!-- 3. Resultado Final -->
+                    <div style="background: rgba(15, 23, 42, 0.8); border: 1px solid #34d399; border-radius: 8px; padding: 12px; text-align: center; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.1);">
+                        <h3 style="margin: 0 0 6px 0; font-size: 0.95rem; color: #34d399; text-transform: uppercase;">Resultado Final de la Serie</h3>
+                        <div style="font-size: 1.05rem; color: #f8fafc; overflow-x: auto; padding-bottom: 6px;">
+                            \[ f(t) = \left( \frac{1}{\pi} + \frac{\pi}{4} \right) + \sum_{n=1}^{\infty} \left[ \left( \frac{(-1)^{1+n} - 1}{\pi(1 - n^2)} + \frac{1 - (-1)^n}{\pi n^2} \right) \cos(nt) - \frac{1}{n} \sin(nt) \right] \]
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 9: IMPORTANCIA EN INGENIERÍA EN SISTEMAS E INFORMÁTICA -->
+        <section class="slide">
+            <div class="slide-card problem-card" style="width: 98%; max-width: 1400px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: center;">
+                
+                <header class="problem-header" style="margin-bottom: 1rem; text-align: center;">
+                    <span class="category-badge" style="background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4);">Aplicación Profesional</span>
+                    <h1 class="big-title" style="font-size: 1.4rem; margin: 4px 0; color: #f8fafc;">IMPORTANCIA DE LAS SERIES DE FOURIER EN SISTEMAS</h1>
+                    <p class="subtitle" style="margin: 0; font-size: 0.8rem;">De la teoría matemática al desarrollo de tecnologías de la información y redes</p>
+                </header>
+
+                <div class="content-body" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                    
+                    <!-- Tarjeta 1: Procesamiento -->
+                    <div style="background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 4px;">
+                        <h3 style="margin: 0; font-size: 0.85rem; color: #38bdf8;">1. Procesamiento de Señales e Imágenes</h3>
+                        <p style="margin: 0; font-size: 0.75rem; color: #cbd5e1; line-height: 1.3;">
+                            Descomponen señales complejas en ondas simples. Fundamentales para algoritmos de compresión multimedia como <strong>JPEG</strong> (imágenes) y <strong>MP3</strong> (audio), reduciendo el peso de los archivos sin pérdida perceptible de calidad.
+                        </p>
+                    </div>
+
+                    <!-- Tarjeta 2: Redes y Telecomunicaciones -->
+                    <div style="background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 4px;">
+                        <h3 style="margin: 0; font-size: 0.85rem; color: #38bdf8;">2. Redes y Comunicaciones (Enrutadores)</h3>
+                        <p style="margin: 0; font-size: 0.75rem; color: #cbd5e1; line-height: 1.3;">
+                            Permiten analizar cómo viajan los paquetes de datos a través de medios físicos (fibra óptica o espectro inalámbrico). Ayudan a diseñar <strong>filtros digitales</strong> para eliminar ruido, evitar interferencias y optimizar el ancho de banda.
+                        </p>
+                    </div>
+
+                    <!-- Tarjeta 3: Rendimiento y Sistemas Dinámicos -->
+                    <div style="background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 4px;">
+                        <h3 style="margin: 0; font-size: 0.85rem; color: #38bdf8;">3. Análisis de Tráfico y Rendimiento</h3>
+                        <p style="margin: 0; font-size: 0.75rem; color: #cbd5e1; line-height: 1.3;">
+                            Modelan cargas de trabajo y flujos de datos cíclicos en servidores o teoría de colas avanzada, permitiendo predecir picos de congestión informática y mejorar la capacidad de respuesta del sistema.
+                        </p>
+                    </div>
+
+                    <!-- Tarjeta 4: Gráficos por Computadora -->
+                    <div style="background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 4px;">
+                        <h3 style="margin: 0; font-size: 0.85rem; color: #38bdf8;">4. Gráficos y Animación por Computadora</h3>
+                        <p style="margin: 0; font-size: 0.75rem; color: #cbd5e1; line-height: 1.3;">
+                            Utilizadas en motores gráficos para el suavizado de curvas, modelado de superficies y procesamiento de mallas tridimensionales basadas en análisis armónico.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 10: REFERENCIAS BIBLIOGRÁFICAS -->
+        <section class="slide">
+            <div class="slide-card problem-card" style="width: 98%; max-width: 1400px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: center;">
+                
+                <header class="problem-header" style="margin-bottom: 0.8rem; text-align: center;">
+                    <span class="category-badge" style="background: rgba(148, 163, 184, 0.2); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.4);">Sustento Teórico</span>
+                    <h1 class="big-title" style="font-size: 1.3rem; margin: 4px 0; color: #f8fafc;">REFERENCIAS BIBLIOGRÁFICAS</h1>
+                    <p class="subtitle" style="margin: 0; font-size: 0.75rem;">Fuentes bibliográficas de consulta para ecuaciones diferenciales, análisis de Fourier y procesamiento de señales</p>
+                </header>
+
+                <div class="content-body" style="display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.7rem; color: #cbd5e1; max-height: 70vh; overflow-y: auto; padding-right: 5px;">
+                    
+                    <div style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 4px; padding: 8px;">
+                        Boyce, W. E., DiPrima, R. C., & Meade, D. B. (2017). <em>Elementary differential equations and boundary value problems</em> (11.ª ed.). John Wiley & Sons. 
+                        <br><a href="https://www.wiley.com/en-us/Elementary+Differential+Equations+and+Boundary+Value+Problems,+11th+Edition-p-9781119381648" target="_blank" style="color: #38bdf8; font-size: 0.65rem; text-decoration: none;">https://www.wiley.com/en-us/Elementary+Differential+Equations+and+Boundary+Value+Problems,+11th+Edition-p-9781119381648</a>
+                    </div>
+
+                    <div style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 4px; padding: 8px;">
+                        Oppenheim, A. V., Willsky, A. S., & Nawab, S. H. (1998). <em>Señales y sistemas</em> (2.ª ed.). Prentice Hall / Pearson Educación.
+                        <br><a href="https://books.google.com/books/about/Signals_Systems.html?id=g2750K3PxRYC" target="_blank" style="color: #38bdf8; font-size: 0.65rem; text-decoration: none;">https://books.google.com/books/about/Signals_Systems.html?id=g2750K3PxRYC</a>
+                    </div>
+
+                    <div style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 4px; padding: 8px;">
+                        Proakis, J. G., & Manolakis, D. G. (2007). <em>Tratamiento digital de señales</em> (4.ª ed.). Pearson Prentice Hall.
+                        <br><a href="https://www.casadellibro.com/libro-tratamiento-digital-de-senales-4-ed/9788483223475/1157246" target="_blank" style="color: #38bdf8; font-size: 0.65rem; text-decoration: none;">https://www.casadellibro.com/libro-tratamiento-digital-de-senales-4-ed/9788483223475/1157246</a>
+                    </div>
+
+                    <div style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 4px; padding: 8px;">
+                        Spiegel, M. R. (1976). <em>Análisis de Fourier: teoría y problemas</em> (Serie Schaum). McGraw-Hill.
+                        <br><a href="https://dialnet.unirioja.es/servlet/libro?codigo=371812" target="_blank" style="color: #38bdf8; font-size: 0.65rem; text-decoration: none;">https://dialnet.unirioja.es/servlet/libro?codigo=371812</a>
+                    </div>
+
+                    <div style="background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 4px; padding: 8px;">
+                        Stewart, J. (2018). <em>Cálculo de varias variables: trascendentes tempranas</em> (8.ª ed.). Cengage Learning.
+                        <br><a href="https://www.abebooks.com/9786075265520/CALCULO-VARIAS-VARIABLES-8ED--TRASCENDENTES-607526552X/plp" target="_blank" style="color: #38bdf8; font-size: 0.65rem; text-decoration: none;">https://www.abebooks.com/9786075265520/CALCULO-VARIAS-VARIABLES-8ED--TRASCENDENTES-607526552X/plp</a>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+<!-- Submenú Binario en la parte inferior -->
+<nav class="binary-menu" id="binaryMenu"></nav>
+
+<script src="script.js"></script>
+
+<script>
+    // --- LÓGICA DEL SIMULADOR CONCEPTUAL (DIAPOSITIVA 4) ---
+    document.addEventListener('DOMContentLoaded', () => {
+        const canvas = document.getElementById('conceptCanvas');
+        if (!canvas) return; // Si el canvas no existe en esta vista, detiene el script de forma segura
+        
+        const ctx = canvas.getContext('2d');
+        
+        // Elementos del DOM para actualizar textos y animaciones
+        const mathStatus = document.getElementById('mathStatus');
+        const physicalStatus = document.getElementById('physicalStatus');
+        const networkFlow = document.getElementById('networkFlow');
+        
+        // Variables de animación
+        let t = 0;
+        let animationId;
+        let isRunning = false;
+        const PI = Math.PI;
+
+        function drawAxes() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 1;
+            
+            // Eje X
+            ctx.beginPath();
+            ctx.moveTo(10, 150);
+            ctx.lineTo(390, 150);
+            ctx.stroke();
+            
+            // Eje Y
+            ctx.beginPath();
+            ctx.moveTo(40, 10);
+            ctx.lineTo(40, 210);
+            ctx.stroke();
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '12px Arial';
+            ctx.fillText('0', 25, 165);
+            ctx.fillText('π', 190, 165);
+            ctx.fillText('2π', 340, 165);
+            ctx.fillText('Voltaje', 45, 20);
+            ctx.fillText('Tiempo', 350, 140);
+        }
+
+        function animateSignal() {
+            if (!isRunning) return;
+
+            // Limpiar y redibujar ejes
+            drawAxes();
+            
+            // Dibujar el historial de la onda
+            ctx.beginPath();
+            ctx.lineWidth = 3;
+            
+            for (let x = 0; x <= t; x += 0.05) {
+                let px = 40 + (x * 150 / PI); // Escalar X (pi = 150px)
+                let py;
+                
+                // Lógica matemática de tu función mixta
+                let timeInPeriod = x % (2 * PI);
+                if (timeInPeriod < PI) {
+                    // Sincronización (Seno)
+                    py = 150 - (Math.sin(timeInPeriod) * 80); 
+                    ctx.strokeStyle = '#38bdf8'; // Azul
+                } else {
+                    // Carga de Datos (t - pi)
+                    py = 150 - ((timeInPeriod - PI) * 20); 
+                    ctx.strokeStyle = '#22c55e'; // Verde
+                }
+
+                if (x === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            }
+            ctx.stroke();
+
+            // Controlar la animación en pantalla y estado de componentes
+            let currentTimeInPeriod = t % (2 * PI);
+            
+            if (currentTimeInPeriod < PI) {
+                // Fase 1: Sincronización
+                mathStatus.textContent = "f(t) = sin(t) | Onda Suave";
+                mathStatus.className = "status-box status-sync";
+                
+                physicalStatus.textContent = "Latido de Red: Ajustando Reloj del Servidor...";
+                physicalStatus.className = "status-box status-sync";
+                
+                networkFlow.className = "network-flow flow-sync";
+            } else {
+                // Fase 2: Carga de Datos
+                mathStatus.textContent = "f(t) = t - π | Crecimiento Lineal";
+                mathStatus.className = "status-box status-data";
+                
+                physicalStatus.textContent = "¡Carga Útil! Enviando paquetes masivos de datos";
+                physicalStatus.className = "status-box status-data";
+                
+                networkFlow.className = "network-flow flow-data";
+            }
+
+            t += 0.03; // Velocidad de la simulación
+            
+            // Detener a los 2 periodos para que no se salga de la pantalla
+            if (t <= 4 * PI) {
+                animationId = requestAnimationFrame(animateSignal);
+            } else {
+                isRunning = false;
+                mathStatus.textContent = "Ciclo de transmisión completado.";
+                mathStatus.className = "status-box status-wait";
+                physicalStatus.textContent = "Esperando nueva trama de datos...";
+                physicalStatus.className = "status-box status-wait";
+                networkFlow.className = "network-flow"; // Detiene la animación
+            }
+        }
+
+        // Botones de control del simulador conceptual
+        const btnPlay = document.getElementById('btnPlayConcept');
+        const btnReset = document.getElementById('btnResetConcept');
+
+        if (btnPlay) {
+            btnPlay.addEventListener('click', () => {
+                if (!isRunning) {
+                    if (t >= 4 * PI) t = 0; // Reiniciar si llegó al final
+                    isRunning = true;
+                    animateSignal();
+                }
+            });
+        }
+
+        if (btnReset) {
+            btnReset.addEventListener('click', () => {
+                isRunning = false;
+                cancelAnimationFrame(animationId);
+                t = 0;
+                drawAxes();
+                mathStatus.textContent = "Presiona Iniciar para ver el comportamiento...";
+                mathStatus.className = "status-box status-wait";
+                physicalStatus.textContent = "Sistema en espera...";
+                physicalStatus.className = "status-box status-wait";
+                networkFlow.className = "network-flow";
+            });
+        }
+
+        // Dibujar el estado inicial
+        drawAxes();
+    });
+</script>
+
+</body>
+</html>
